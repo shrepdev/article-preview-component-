@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Article Preview Component</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: 'Manrope', sans-serif;
+      font-size: 13px;
+      background-color: hsl(210, 46%, 95%);
+    }
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .article-card {
+      display: flex;
+      flex-direction: column;
+      background-color: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 4px 4px 48px rgba(0, 0, 0, 0.05);
+      width: 90%;
+      max-width: 700px;
+      overflow: visible;
+      position: relative;
+    }
+    .article-card__image {
+      width: 100%;
+      display: block;
+    }
+    .article-card__content {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding: 26px;
+    }
+    .article-card__title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: hsl(217, 19%, 35%);
+    }
+    .article-card__text {
+      color: hsl(214, 17%, 51%);
+      line-height: 1.5;
+    }
+    .article-card__footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+      position: relative;
+    }
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+    .profile__image {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+    }
+    .profile__name {
+      font-weight: 700;
+      color: hsl(217, 19%, 35%);
+    }
+    .profile__date {
+      color: hsl(212, 23%, 69%);
+    }
+    .share-button {
+      height: 40px;
+      width: 40px;
+      border-radius: 50%;
+      border: none;
+      background-color: hsl(210, 46%, 95%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+    }
+    .share-button img {
+      width: 16px;
+      height: 16px;
+    }
+    @media (min-width: 768px) {
+      .share-menu {
+        position: absolute;
+        bottom: 65px;
+        right: -88px;
+        background-color: hsl(217, 19%, 35%);
+        color: white;
+        display: none;
+        align-items: center;
+        gap: 16px;
+        padding: 12px 24px;
+        border-radius: 8px;
+        font-size: 0.8rem;
+      }
+      .share-menu::after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        border-left: 12px solid transparent;
+        border-right: 12px solid transparent;
+        border-top: 12px solid hsl(217, 19%, 35%);
+      }
+      .share-menu img {
+        width: 22px;
+        height: 22px;
+        cursor: pointer;
+      }
+      span {
+        font-weight: 500;
+        font-size: 1rem; 
+      }
+      .article-card {
+        flex-direction: row;
+      }
+      .article-card__image {
+        width: 40%;
+        object-fit: cover;
+      }
+      .article-card__content {
+        width: 60%;
+        padding: 36px;
+      }
+      .article-card__title {
+        font-size: 1.5rem;
+      }
+    }
+    .share-bar-mobile {
+      display: none;
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background-color: hsl(217, 19%, 35%);
+      color: white;
+      padding: 8px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .share-bar-mobile span {
+      color: hsl(212, 23%, 69%);
+      letter-spacing: 4px;
+    }
+    .share-bar-mobile img {
+      width: 22px;
+      height: 22px;
+      cursor: pointer;
+    }
+    @media (min-width: 768px) {
+      .share-bar-mobile {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <article class="article-card">
+    <img src="images/drawers.jpg" alt="Furniture" class="article-card__image" />
+
+    <div class="article-card__content">
+      <h1 class="article-card__title">
+        Shift the overall look and feel by adding these wonderful touches to furniture in your home
+      </h1>
+      <p class="article-card__text">
+        Ever been in a room and felt like something was missing? Perhaps it felt slightly bare and uninviting.
+        I’ve got some simple tips to help you make any room feel complete.
+      </p>
+
+      <footer class="article-card__footer">
+        <div class="profile">
+          <img src="images/avatar-michelle.jpg" alt="Michelle Appleton" class="profile__image" />
+          <div>
+            <div class="profile__name">Michelle Appleton</div>
+            <div class="profile__date">28 Jun 2020</div>
+          </div>
+        </div>
+
+        <button class="share-button main-share-btn">
+          <img src="images/icon-share.svg" alt="Share" />
+        </button>
+
+        <div class="share-menu">
+          <span>S H A R E</span>
+          <img src="images/icon-facebook.svg" alt="Facebook" />
+          <img src="images/icon-twitter.svg" alt="Twitter" />
+          <img src="images/icon-pinterest.svg" alt="Pinterest" />
+        </div>
+
+        <!-- Mobile share bar -->
+        <div class="share-bar-mobile">
+          <span>S H A R E</span>
+          <img src="images/icon-facebook.svg" alt="Facebook" />
+          <img src="images/icon-twitter.svg" alt="Twitter" />
+          <img src="images/icon-pinterest.svg" alt="Pinterest" />
+          <button class="share-button close-mobile-share">
+            <img src="images/icon-share.svg" alt="Share" />
+          </button>
+        </div>
+      </footer>
+    </div>
+  </article>
+
+  <script>
+    const mainShareBtn = document.querySelector('.main-share-btn');
+    const shareMenu = document.querySelector('.share-menu');
+    const profile = document.querySelector('.profile');
+    const shareBarMobile = document.querySelector('.share-bar-mobile');
+    const closeMobileShare = document.querySelector('.close-mobile-share');
+
+    mainShareBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (window.innerWidth < 768) {
+        profile.style.display = 'none';
+        shareMenu.style.display = 'none';
+        shareBarMobile.style.display = 'flex';
+      } else {
+        shareMenu.style.display = shareMenu.style.display === 'flex' ? 'none' : 'flex';
+      }
+    });
+
+    closeMobileShare.addEventListener('click', (e) => {
+      e.stopPropagation();
+      profile.style.display = 'flex';
+      shareBarMobile.style.display = 'none';
+    });
+
+    document.addEventListener('click', () => {
+      if (window.innerWidth >= 768) {
+        shareMenu.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>
